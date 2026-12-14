@@ -13,6 +13,8 @@
     { id: 'clock', name: 'Clock', icon: '◷', color: '#8ecdf8', description: 'Time and date' },
     { id: 'settings', name: 'Settings', icon: '⚙', color: '#f0a8c8', description: 'Make it yours' },
   ];
+  // Add code-managed website shortcuts here; see README for the fields.
+  const siteApps = [];
   const defaultState = {
     name: 'Novi',
     profile: 'Guest',
@@ -80,7 +82,7 @@
   }
 
   function allApps() {
-    return [...appCatalog, ...state.links.map((link, index) => ({
+    return [...appCatalog, ...siteApps, ...state.links.map((link, index) => ({
       id: `link-${index}`,
       name: link.name,
       icon: link.icon || '↗',
@@ -115,7 +117,7 @@
 
   function appById(id) {
     if (id.startsWith('link-')) return allApps().find((app) => app.id === id);
-    return appCatalog.find((app) => app.id === id);
+    return [...appCatalog, ...siteApps].find((app) => app.id === id);
   }
 
   function contentFor(app) {

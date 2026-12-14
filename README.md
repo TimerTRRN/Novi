@@ -15,6 +15,13 @@ This repository includes a GitHub Actions workflow that publishes the site when 
 - Open **Settings** to rename Novi, choose a wallpaper, and toggle interface sounds.
 - Upload a custom wallpaper image from Settings; images are kept in this browser.
 - Use **Add a link** in Settings to add your own website shortcuts to the desktop and launcher.
+- To make a website app by editing code, add an entry to `siteApps` near the top of `app.js`. Change its `name`, `icon`, `color`, and `href` to control its label, icon, and destination:
+
+  ```js
+  { id: 'my-site', name: 'My Site', icon: '🌐', color: '#a6e7c7', href: 'https://example.com' }
+  ```
+
+  Edit `appCatalog` in the same file to rename or change the icons/colors of the built-in apps.
 - The Notes app and your preferences are saved in this browser on this device.
 - Built-in apps include Links, Notes, Calculator, Clock, and Settings.
 
