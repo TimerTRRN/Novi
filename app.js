@@ -1,20 +1,27 @@
 (() => {
   const STORE_KEY = 'novi-desktop-v1';
   const wallpapers = {
-    aurora: 'radial-gradient(ellipse at 18% 24%, rgba(181,120,255,.52), transparent 34%), radial-gradient(ellipse at 82% 78%, rgba(47,201,205,.32), transparent 34%), linear-gradient(135deg,#1d1838,#15192d 58%,#132a36)',
-    sunset: 'radial-gradient(ellipse at 25% 35%,rgba(255,180,120,.55),transparent 40%),radial-gradient(ellipse at 80% 75%,rgba(232,94,142,.35),transparent 38%),linear-gradient(135deg,#38223d,#292043 55%,#17283b)',
-    ocean: 'radial-gradient(ellipse at 75% 22%,rgba(86,212,214,.42),transparent 38%),radial-gradient(ellipse at 20% 85%,rgba(70,126,222,.43),transparent 42%),linear-gradient(135deg,#142c40,#17233c 55%,#1b1836)',
-    bloom: 'radial-gradient(ellipse at 20% 20%,rgba(255,172,212,.45),transparent 38%),radial-gradient(ellipse at 82% 72%,rgba(168,145,255,.46),transparent 40%),linear-gradient(135deg,#35213a,#25203d 55%,#162b3b)',
+    aurora: 'linear-gradient(145deg,#191919,#101010 58%,#171717)',
+    sunset: 'linear-gradient(145deg,#211b19,#151211 58%,#1c1716)',
+    ocean: 'linear-gradient(145deg,#171c20,#101315 58%,#171a1d)',
+    bloom: 'linear-gradient(145deg,#1e1a20,#131116 58%,#19151c)',
   };
   const appCatalog = [
-    { id: 'links', name: 'Links', icon: '↗', color: '#b8a2ff', description: 'Your favorite websites' },
-    { id: 'notes', name: 'Notes', icon: '✎', color: '#ffd28c', description: 'A place for your thoughts' },
-    { id: 'calculator', name: 'Calculator', icon: '＋', color: '#a6e7c7', description: 'Quick calculations' },
-    { id: 'clock', name: 'Clock', icon: '◷', color: '#8ecdf8', description: 'Time and date' },
-    { id: 'settings', name: 'Settings', icon: '⚙', color: '#f0a8c8', description: 'Make it yours' },
+    { id: 'links', name: 'WIP', icon: '', color: '#ffffff', description: 'Website shortcuts' },
+    { id: 'notes', name: 'WIP', icon: '', color: '#ffffff', description: 'Notes' },
+    { id: 'calculator', name: 'WIP', icon: '', color: '#ffffff', description: 'Calculator' },
+    { id: 'clock', name: 'WIP', icon: '', color: '#ffffff', description: 'Clock' },
+    { id: 'settings', name: 'WIP', icon: '', color: '#ffffff', description: 'Settings' },
   ];
-  // Add code-managed website shortcuts here; see README for the fields.
-  const siteApps = [];
+  // Change each WIP app's name, icon, color, and href when adding your sites.
+  const siteApps = Array.from({ length: 10 }, (_, index) => ({
+    id: `site-${index + 1}`,
+    name: 'WIP',
+    icon: '',
+    color: '#ffffff',
+    description: 'Website shortcut',
+    placeholder: true,
+  }));
   const defaultState = {
     name: 'Novi',
     profile: 'Guest',
@@ -28,6 +35,7 @@
   let zIndex = 3;
   let toastTimer;
   let soundContext;
+  let performanceCounterStarted = false;
   const openWindows = new Set();
   const $ = (selector, root = document) => root.querySelector(selector);
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -93,7 +101,8 @@
   }
 
   function iconMarkup(app, compact = false) {
-    return `<span class="app-glyph" style="--glyph:${esc(app.color)}">${esc(app.icon)}</span>${compact ? '' : `<span>${esc(app.name)}</span>`}`;
+    const placeholderClass = app.placeholder || !app.icon ? ' app-glyph-placeholder' : '';
+    return `<span class="app-glyph${placeholderClass}" style="--glyph:${esc(app.color)}">${esc(app.icon || '')}</span>${compact ? '' : `<span>${esc(app.name)}</span>`}`;
   }
 
   function updateBrand() {
@@ -112,6 +121,7 @@
     const icons = apps.map((app) => `<button class="desktop-icon" data-open-app="${esc(app.id)}" type="button" aria-label="Open ${esc(app.name)}">${iconMarkup(app)}</button>`).join('');
     $('#desktop-icons').innerHTML = icons;
     $('#launcher-grid').innerHTML = icons;
+    filterApps();
     $('#dock-apps').innerHTML = apps.slice(0, 6).map((app) => `<button data-open-app="${esc(app.id)}" type="button" title="${esc(app.name)}" aria-label="Open ${esc(app.name)}">${iconMarkup(app, true)}</button>`).join('');
   }
 
@@ -121,6 +131,7 @@
   }
 
   function contentFor(app) {
+    if (app.placeholder) return '';
     if (app.id === 'links') return linksContent();
     if (app.id === 'notes') return notesContent();
     if (app.id === 'calculator') return calculatorContent();
@@ -152,7 +163,7 @@
 
   function settingsContent() {
     const choices = Object.entries(wallpapers).map(([id, value]) => `<button class="wallpaper-choice ${state.wallpaper === id && !state.customWallpaper ? 'selected' : ''}" style="background-image:${value}" data-wallpaper="${id}" type="button" aria-label="${esc(id)} wallpaper"><span>${esc(id)}</span></button>`).join('');
-    return `<h2>Make it yours</h2><p class="subheading">Tune your desktop and keep your favorite places close.</p>
+    return `<h2>Settings</h2><p class="subheading">Desktop preferences and shortcuts.</p>
       <div class="profile-row"><span class="profile-avatar">${esc((state.profile[0] || 'N').toUpperCase())}</span><span><strong>${esc(state.profile)}</strong><small>Local profile · saved on this device</small></span></div>
       <label class="form-field">Desktop name<input id="name-input" maxlength="28" value="${esc(state.name)}" placeholder="Name your desktop"></label>
       <label class="form-field">Profile name<input id="profile-input" maxlength="28" value="${esc(state.profile)}" placeholder="Your name"></label>
@@ -189,6 +200,8 @@
     $('#window-layer').append(win);
     openWindows.add(id);
     $('#launcher').classList.add('hidden');
+    $('#app-search').value = '';
+    filterApps();
     chirp();
     if (id === 'notes') bindNotes(win);
     if (id === 'settings') bindSettings(win);
@@ -346,11 +359,35 @@
   $('#enter-button').addEventListener('click', () => {
     $('#loading-screen').classList.add('hidden');
     $('#desktop').classList.remove('hidden');
+    startPerformanceCounter();
     chirp();
   });
   $('#brand-button').addEventListener('click', () => $('#launcher').classList.toggle('hidden'));
   $('#launcher-button').addEventListener('click', () => $('#launcher').classList.toggle('hidden'));
   $('#close-launcher').addEventListener('click', () => $('#launcher').classList.add('hidden'));
+  $('#app-search').addEventListener('input', filterApps);
+  function filterApps() {
+    const query = ($('#app-search')?.value || '').trim().toLowerCase();
+    $('#launcher-grid')?.querySelectorAll('.desktop-icon').forEach((button) => {
+      button.hidden = !button.textContent.toLowerCase().includes(query);
+    });
+  }
+  function startPerformanceCounter() {
+    if (performanceCounterStarted) return;
+    performanceCounterStarted = true;
+    let frameCount = 0;
+    let sampleStart = performance.now();
+    const sampleFrame = (now) => {
+      if (!document.hidden) frameCount += 1;
+      if (now - sampleStart >= 1000) {
+        $('#fps-counter').textContent = `${Math.round(frameCount * 1000 / (now - sampleStart))} FPS`;
+        frameCount = 0;
+        sampleStart = now;
+      }
+      requestAnimationFrame(sampleFrame);
+    };
+    requestAnimationFrame(sampleFrame);
+  }
   $('#sound-button').addEventListener('click', () => {
     state.sound = !state.sound;
     saveState();
@@ -429,6 +466,8 @@
   setInterval(() => {
     const now = new Date();
     $('#topbar-clock').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    $('#desktop-greeting').textContent = `Good ${now.getHours() < 12 ? 'morning' : now.getHours() < 18 ? 'afternoon' : 'evening'}, ${state.profile}`;
+    $('#desktop-greeting').textContent = state.profile;
+    $('#taskbar-date').textContent = now.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    $('#taskbar-time').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }, 1000);
 })();

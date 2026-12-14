@@ -21,7 +21,8 @@ This repository includes a GitHub Actions workflow that publishes the site when 
   { id: 'my-site', name: 'My Site', icon: '🌐', color: '#a6e7c7', href: 'https://example.com' }
   ```
 
-  Edit `appCatalog` in the same file to rename or change the icons/colors of the built-in apps.
+  The starter shows fifteen `WIP` tiles with blank white icons: five built-in tools and ten website placeholders. Replace or remove the `siteApps` entries as you add your own sites. Edit `appCatalog` in the same file to rename or change the icons/colors of the built-in apps.
+- The small FPS readout shows the browser's page animation frame rate, not game or GPU FPS.
 - The Notes app and your preferences are saved in this browser on this device.
 - Built-in apps include Links, Notes, Calculator, Clock, and Settings.
 
