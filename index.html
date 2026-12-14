@@ -11,30 +11,59 @@
   <body>
     <main id="loading-screen" class="loading-screen">
       <div class="loading-card">
-        <div class="brand-mark" aria-hidden="true"><img id="loading-brand-image" alt="" hidden><span id="loading-brand-fallback">N</span></div>
-        <h1 id="welcome-name">Novi</h1>
-        <p class="loading-copy">Desktop loading</p>
-        <div class="tip-card">
-          <span class="tip-label">TIP</span>
-          <p id="loading-tip">Pick a wallpaper and make this space yours.</p>
-        </div>
-        <button id="enter-button" class="primary-button" type="button">Open desktop</button>
-        <div class="loading-track" aria-hidden="true"><span></span></div>
+        <section class="loading-hero">
+          <div class="loading-identity">
+            <div class="brand-mark" aria-hidden="true"><img id="loading-brand-image" alt="" hidden><span id="loading-brand-fallback">N</span></div>
+            <span class="system-tag">PERSONAL WEB DESKTOP</span>
+          </div>
+          <p class="eyebrow">YOUR SITES. YOUR SPACE.</p>
+          <h1><span id="welcome-name">Novi</span><span class="title-mark">.</span></h1>
+          <p class="loading-copy">A desktop for your favorite corners of the web.</p>
+          <div class="loading-meta"><span class="ready-indicator"></span><span>Ready to open</span><i></i><span>10 shortcuts</span></div>
+        </section>
+        <section class="loading-access">
+          <div class="access-header">
+            <span class="tip-sparkle">✦</span>
+            <div><span class="tip-label">QUICK TIP</span><strong>Make it yours</strong></div>
+            <span class="tip-number">01</span>
+          </div>
+          <p id="loading-tip">Right-click a shortcut to hide it or move it into a group.</p>
+          <button id="enter-button" class="primary-button" type="button"><span>Open desktop</span><span aria-hidden="true">↗</span></button>
+          <div class="access-footer"><span>PERSONAL DESKTOP</span><span>READY</span></div>
+          <div class="loading-track" aria-hidden="true"><span></span></div>
+        </section>
       </div>
     </main>
 
     <main id="desktop" class="desktop hidden taskbar-hidden" aria-label="Novi desktop">
       <header class="topbar">
+        <div class="topbar-left">
+          <span class="desktop-label">Workspace</span>
+          <span id="desktop-summary" class="desktop-summary"></span>
+        </div>
         <div class="topbar-right topbar-date-time" aria-label="Date and time">
           <span id="taskbar-date"></span><span id="taskbar-time"></span>
         </div>
       </header>
 
       <section id="desktop-icons" class="desktop-icons" aria-label="Desktop apps"></section>
+      <aside class="desktop-welcome" aria-label="Workspace tips">
+        <div class="widget-kicker"><span class="ready-indicator"></span> YOUR WORKSPACE <span class="widget-version">01 / NOVI</span></div>
+        <div class="widget-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1>Make this space<br>work for you.</h1>
+        <p>Arrange shortcuts, group your sites, and choose a wallpaper that feels right.</p>
+        <div class="widget-actions">
+          <button id="widget-settings" type="button">Customize <span aria-hidden="true">↗</span></button>
+          <button id="widget-apps" type="button">Browse sites</button>
+        </div>
+        <div class="widget-footer"><span>RIGHT-CLICK A SHORTCUT FOR MORE</span><span>↘</span></div>
+      </aside>
       <section id="window-layer" class="window-layer" aria-label="Open apps"></section>
 
-      <nav class="dock" aria-label="App dock">
+      <nav id="dock" class="dock" aria-label="App dock">
         <button id="launcher-button" class="launcher-button" type="button" aria-label="Show all apps" title="All apps"><img id="launcher-image" alt="" hidden><span id="launcher-fallback">▦</span></button>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button id="settings-button" class="settings-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
         <span class="dock-divider" aria-hidden="true"></span>
         <div id="dock-apps" class="dock-apps"></div>
       </nav>
@@ -45,6 +74,14 @@
         <label class="app-search"><span aria-hidden="true">⌕</span><input id="app-search" type="search" placeholder="Search apps..." autocomplete="off"></label>
         <div id="launcher-grid" class="launcher-grid"></div>
       </aside>
+      <aside id="settings-panel" class="settings-panel hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <div><p class="settings-kicker">PERSONALIZE</p><h2 id="settings-title">Settings</h2></div>
+          <button id="close-settings" class="close-button" type="button" aria-label="Close settings">×</button>
+        </header>
+        <div id="settings-content" class="settings-content"></div>
+      </aside>
+      <div id="app-context-menu" class="app-context-menu hidden" role="menu"></div>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </main>
 
